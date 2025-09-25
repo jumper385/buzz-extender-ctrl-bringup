@@ -3,49 +3,35 @@ use ieee.std_logic_1164.all;
 
 entity top is
 	port (
-		a_i : in std_logic;
-		b_i : in std_logic;
-		c_i : in std_logic;
-		d_o : out std_logic
+		-- system config inputs
+		rst_i : in std_logic;
+		clk_100mhz_i : in std_logic;
+
+		-- inputs
+		dev_sel_i: in std_logic;
+
+		-- outputs
+		led_r_o : out std_logic;
+		led_g_o : out std_logic;
+		led_b_o : out std_logic
 	);
 end top;
 
 architecture rtl of top is
-	component and2 
-		port (
-			a : in std_logic;
-			b : in std_logic;
-			y : out std_logic
-		);
-	end component;
-
-	component or2 
-		port (
-			a : in std_logic;
-			b : in std_logic;
-			y : out std_logic
-		);
-	end component;
-
-	signal and2_o : std_logic;
-	signal or2_o : std_logic;
-
 begin
 
-	and_inst : and2
-	port map (
-		a => a_i, 
-		b => b_i,
-		y => and2_o
-	);
+	process (clk_100mhz_i, rst_i)
+	begin
+		if rst_i = '0' then
+			led_r_o <= '1';
+			led_g_o <= '1';
+			led_b_o <= '1';
+		elsif rising_edge(clk_100mhz_i) then
+			led_r_o <= dev_sel_i;
+			led_g_o <= dev_sel_i;
+			led_b_o <= dev_sel_i;
+		end if;
 
-	or_inst : or2
-	port map (
-		a => and2_o,
-		b => c_i,
-		y => or2_o
-	);
-	
-	d_o <= or2_o;
+	end process;
 
 end architecture;

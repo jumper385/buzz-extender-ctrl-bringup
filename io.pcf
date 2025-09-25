@@ -1,5 +1,7 @@
-set_io a_i 18
-set_io b_i 19
-set_io c_i 20
+set_io led_r_o 38
+set_io led_g_o 39
+set_io led_b_o 40
 
-set_io d_o 39
+set_io dev_sel_i 10
+set_io clk_100mhz_i 13
+set_io rst_i 20
