@@ -1,7 +1,33 @@
-set_io led_r_o 38
+set_io led_r_o 40
 set_io led_g_o 39
-set_io led_b_o 40
+set_io led_b_o 41
 
 set_io dev_sel_i 10
+set_io lt_tx_o 11
 set_io clk_100mhz_i 13
 set_io rst_i 20
+set_io sys_rstn_i 20
+
+set_io usb_aux_dp 27
+set_io usb_aux_dn 26
+set_io usb_aux_ctrl_host 37
+set_io usb_aux_ctrl_ls 36
+
+set_io usb_main_dp 31
+set_io usb_main_dn 32
+set_io usb_main_ctrl_host 35
+set_io usb_main_ctrl_ls 34
+
+set_io ulpi_rst_o 9
+set_io ulpi_clk_i 2
+set_io ulpi_stp_o 3
+set_io ulpi_dir_i 4
+set_io ulpi_nxt_i 6
+set_io ulpi_data_io[0] 38
+set_io ulpi_data_io[1] 42
+set_io ulpi_data_io[2] 43
+set_io ulpi_data_io[3] 44
+set_io ulpi_data_io[4] 45
+set_io ulpi_data_io[5] 46
+set_io ulpi_data_io[6] 47
+set_io ulpi_data_io[7] 48
